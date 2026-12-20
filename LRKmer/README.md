@@ -8,7 +8,7 @@ LRKmer reports the standard hybrid estimate and two exploratory autosomal satell
 - **SC-ratio:** adjusts DYZ1 and DYZ2 composition while preserving the hybrid total Yq12 length.
 - **SC-absolute:** adjusts DYZ1 and DYZ2 independently, allowing the total to change.
 
-The standard hybrid estimate is the recommended primary result. The satellite corrections are exploratory. Performance on Oxford Nanopore data has not been established.
+The standard hybrid estimate is the recommended primary result. The satellite corrections are still 'exploratory'. Performance on Oxford Nanopore data has not been established.
 
 ## Installation
 
@@ -110,15 +110,15 @@ Review estimator status and QC flags. `null` means unavailable, not zero. Do not
 4. The hybrid total is retained bases divided by apparent AMN depth. DYZ1 is estimated from weighted quantitative markers using raw AMN depth. DYZ2 is the AMN-normalized classified DYZ1 + DYZ2 combined length minus the weighted DYZ1 length. Minor repeat-family lengths are based on classified bases.
 5. The two exploratory corrections use fixed-weight autosomal HSat3 and HSat1B recovery signals to adjust DYZ1/DYZ2 composition (SC-ratio) or composition and total (SC-absolute).
 
-No alignment-coordinate or legacy XDR normalization is used.
+No alignment-coordinate or XDR normalization is utilized like the pre-publication versions.
 
 ## Performance and resource guidance
 
-Lossless bitset screening is enabled by default; potential matches are verified by exact lookup. For compressed FASTQ, auto mode uses threaded ISA-L (one decompression thread) with a 1 MiB buffered binary parser if installed, otherwise the standard gzip reader. With eight classification workers, allocate 10 total CPUs for threaded ISA-L (one decompression thread and main-process capacity) and initially 8 GiB RAM. Automatic worker selection considers SLURM_CPUS_PER_TASK and process affinity. Explicit worker counts override this selection. The standard batch size is 512.
+Lossless bitset screening is enabled by default and potential matches are verified by exact lookup. For compressed FASTQ, auto mode uses threaded ISA-L (one decompression thread) with a 1 MiB buffered binary parser if installed, otherwise the standard gzip reader. With eight classification workers, allocate 10 total CPUs for threaded ISA-L (one decompression thread and main-process capacity) and initially 8 GiB RAM. Automatic worker selection considers SLURM_CPUS_PER_TASK and process affinity. Explicit worker counts override this selection. The standard batch size is 512 reads.
 
 A disposable SQLite database is used during classification and cleaned up at completion. Use `--temp-dir` to direct temporary files to fast local storage. Resource and timing requirements depend on the dataset, hardware and storage.
 
-In a benchmark of HGSVC HiFi FASTQ files on Mantis, the median runtime for the 15 inputs with all three estimators returning valid results was approximately 4 minutes with eight classification workers and threaded ISA-L. Runtime varies with processor architecture, read count, compression and storage.
+In a benchmark of HGSVC HiFi FASTQ files on UConn's Mantis HPC, the median runtime for the 15 inputs with all three estimators returning valid results was approximately 4 minutes with eight classification workers and threaded ISA-L. Runtime varies with processor architecture, read count, compression and storage.
 
 ## Troubleshooting
 
