@@ -1,6 +1,6 @@
 # Yq12Estimations
 
-SRKmer and LRKmer are complementary k-mer-based tools for estimating the length and repeat composition of the human Y-chromosome heterochromatic region Yq12 directly from whole-genome sequencing data. Yq12 is a megabase-scale repetitive region composed predominantly of DYZ1 (HSat3A6) and DYZ2 (HSat1B), together with several minor repeat families.
+SRKmer and LRKmer are complementary k-mer-based tools for estimating the length and repeat composition of the human Y-chromosome heterochromatic region Yq12 directly from whole-genome sequencing data. Yq12 is a megabase-scale repetitive region composed predominantly of <i>DYZ1</i> (HSat3A6) and <i>DYZ2</i> (HSat1B), together with several minor repeat families.
 
 Both tools use diagnostic 24-mers, Y-specific filtering, alignment-independent marker normalization (AMN-750) and weighted quantitative repeat markers. They do not require read mapping, a sample-specific genome assembly or an externally calculated sequencing-depth estimate.
 
@@ -19,8 +19,8 @@ LRKmer (Long-Read K-mer Estimator) estimates Yq12 length and repeat composition 
 LRKmer reports three estimates:
 
 - **Hybrid:** standard Yq12 length and repeat composition; recommended as the primary result.
-- **SC-ratio:** exploratory autosomal satellite correction that adjusts DYZ1 and DYZ2 composition while preserving the hybrid total Yq12 length.
-- **SC-absolute:** exploratory autosomal satellite correction that adjusts DYZ1 and DYZ2 independently, allowing total Yq12 length to change.
+- **SC-ratio:** exploratory autosomal satellite correction that adjusts <i>DYZ1</i> and <i>DYZ2</i> composition while preserving the hybrid total Yq12 length.
+- **SC-absolute:** exploratory autosomal satellite correction that adjusts <i>DYZ1</i> and <i>DYZ2</i> independently, allowing total Yq12 length to change.
 
 Both corrections use recovery of autosomal HSat3 and HSat1B markers measured across the full read population. LRKmer performance on Oxford Nanopore data has not been established.
 
