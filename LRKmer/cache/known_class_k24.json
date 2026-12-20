@@ -1,0 +1,922 @@
+{
+  "k": 24,
+  "known_size": 4308306,
+  "known_sha256": "beac1b39504a0ff60da7506c2b5a93943ac9212779ceaad9c56521c4d7ac91bf",
+  "family_bits": {
+    "DYZ1_Yq": 1,
+    "DYZ2_Con": 2,
+    "DYZ18_Yq": 4,
+    "Yqhet_2k7bp": 8,
+    "Yqhet_3k1bp": 16
+  },
+  "coordinates": "1-based-inclusive",
+  "include_overlaps": false,
+  "pilot": false,
+  "requested_samples": null,
+  "missing_samples": [],
+  "excluded_annotations": [
+    "RFCHM13-J1.hmmerYq12.csv",
+    "RFGRC38-R1.hmmerYq12.csv"
+  ],
+  "samples": [
+    {
+      "sample": "200080",
+      "scanned_bp": 26043392,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 26037975
+    },
+    {
+      "sample": "200084",
+      "scanned_bp": 26072600,
+      "cross_family_overlap_bp": 102,
+      "matching_windows": 26067209
+    },
+    {
+      "sample": "200085",
+      "scanned_bp": 26085348,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 26078729
+    },
+    {
+      "sample": "HG00096",
+      "scanned_bp": 30412088,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 30138192
+    },
+    {
+      "sample": "HG00126",
+      "scanned_bp": 24496342,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 24492242
+    },
+    {
+      "sample": "HG00140",
+      "scanned_bp": 41665921,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 41650902
+    },
+    {
+      "sample": "HG002",
+      "scanned_bp": 34380441,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 34377845
+    },
+    {
+      "sample": "HG00280",
+      "scanned_bp": 29356975,
+      "cross_family_overlap_bp": 169,
+      "matching_windows": 29350735
+    },
+    {
+      "sample": "HG00290",
+      "scanned_bp": 32048483,
+      "cross_family_overlap_bp": 169,
+      "matching_windows": 32045461
+    },
+    {
+      "sample": "HG003",
+      "scanned_bp": 34657225,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 34552557
+    },
+    {
+      "sample": "HG00321",
+      "scanned_bp": 46677158,
+      "cross_family_overlap_bp": 94,
+      "matching_windows": 46656803
+    },
+    {
+      "sample": "HG00329",
+      "scanned_bp": 31178045,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 31163690
+    },
+    {
+      "sample": "HG00358",
+      "scanned_bp": 32049319,
+      "cross_family_overlap_bp": 169,
+      "matching_windows": 32046630
+    },
+    {
+      "sample": "HG005",
+      "scanned_bp": 31894878,
+      "cross_family_overlap_bp": 99,
+      "matching_windows": 31657067
+    },
+    {
+      "sample": "HG00512",
+      "scanned_bp": 52992946,
+      "cross_family_overlap_bp": 239,
+      "matching_windows": 52971556
+    },
+    {
+      "sample": "HG00609",
+      "scanned_bp": 43551360,
+      "cross_family_overlap_bp": 165,
+      "matching_windows": 43537017
+    },
+    {
+      "sample": "HG00621",
+      "scanned_bp": 22629364,
+      "cross_family_overlap_bp": 141,
+      "matching_windows": 22622525
+    },
+    {
+      "sample": "HG00642",
+      "scanned_bp": 10177442,
+      "cross_family_overlap_bp": 158,
+      "matching_windows": 10171581
+    },
+    {
+      "sample": "HG00658",
+      "scanned_bp": 33802328,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 33345330
+    },
+    {
+      "sample": "HG00673",
+      "scanned_bp": 33316735,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 33007364
+    },
+    {
+      "sample": "HG00706",
+      "scanned_bp": 32888101,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 32726700
+    },
+    {
+      "sample": "HG00731",
+      "scanned_bp": 26653853,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 26649677
+    },
+    {
+      "sample": "HG00738",
+      "scanned_bp": 24286324,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 24282520
+    },
+    {
+      "sample": "HG01074",
+      "scanned_bp": 23420922,
+      "cross_family_overlap_bp": 0,
+      "matching_windows": 23415373
+    },
+    {
+      "sample": "HG01099",
+      "scanned_bp": 20459470,
+      "cross_family_overlap_bp": 68,
+      "matching_windows": 20444379
+    },
+    {
+      "sample": "HG01106",
+      "scanned_bp": 37111446,
+      "cross_family_overlap_bp": 0,
+      "matching_windows": 37086662
+    },
+    {
+      "sample": "HG01109",
+      "scanned_bp": 24670548,
+      "cross_family_overlap_bp": 0,
+      "matching_windows": 24463083
+    },
+    {
+      "sample": "HG01167",
+      "scanned_bp": 33167653,
+      "cross_family_overlap_bp": 68,
+      "matching_windows": 33140308
+    },
+    {
+      "sample": "HG01192",
+      "scanned_bp": 18904046,
+      "cross_family_overlap_bp": 112,
+      "matching_windows": 18489649
+    },
+    {
+      "sample": "HG01243",
+      "scanned_bp": 15362253,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 15359787
+    },
+    {
+      "sample": "HG01252",
+      "scanned_bp": 27669255,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 27655447
+    },
+    {
+      "sample": "HG01255",
+      "scanned_bp": 22478922,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 22477216
+    },
+    {
+      "sample": "HG01258",
+      "scanned_bp": 22600688,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 22598806
+    },
+    {
+      "sample": "HG01261",
+      "scanned_bp": 24660306,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 24657090
+    },
+    {
+      "sample": "HG01358",
+      "scanned_bp": 24710997,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 24699043
+    },
+    {
+      "sample": "HG01433",
+      "scanned_bp": 48395518,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 48277926
+    },
+    {
+      "sample": "HG01457",
+      "scanned_bp": 28959115,
+      "cross_family_overlap_bp": 68,
+      "matching_windows": 28917476
+    },
+    {
+      "sample": "HG01505",
+      "scanned_bp": 24371602,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 24367675
+    },
+    {
+      "sample": "HG01530",
+      "scanned_bp": 19623275,
+      "cross_family_overlap_bp": 0,
+      "matching_windows": 19608091
+    },
+    {
+      "sample": "HG01596",
+      "scanned_bp": 41526532,
+      "cross_family_overlap_bp": 165,
+      "matching_windows": 41514298
+    },
+    {
+      "sample": "HG01890",
+      "scanned_bp": 17643407,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 17593062
+    },
+    {
+      "sample": "HG01928",
+      "scanned_bp": 23594265,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 23585041
+    },
+    {
+      "sample": "HG01934",
+      "scanned_bp": 24002766,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 23999613
+    },
+    {
+      "sample": "HG01943",
+      "scanned_bp": 24355563,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 24351686
+    },
+    {
+      "sample": "HG01952",
+      "scanned_bp": 22529858,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 22521765
+    },
+    {
+      "sample": "HG02011",
+      "scanned_bp": 23124900,
+      "cross_family_overlap_bp": 152,
+      "matching_windows": 23119648
+    },
+    {
+      "sample": "HG02015",
+      "scanned_bp": 23319128,
+      "cross_family_overlap_bp": 100,
+      "matching_windows": 23287569
+    },
+    {
+      "sample": "HG02027",
+      "scanned_bp": 39534068,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 39510677
+    },
+    {
+      "sample": "HG02040",
+      "scanned_bp": 36365103,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 36319204
+    },
+    {
+      "sample": "HG02055",
+      "scanned_bp": 25062057,
+      "cross_family_overlap_bp": 146,
+      "matching_windows": 25057630
+    },
+    {
+      "sample": "HG02056",
+      "scanned_bp": 33208178,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 33198756
+    },
+    {
+      "sample": "HG02071",
+      "scanned_bp": 24056631,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 24045832
+    },
+    {
+      "sample": "HG02074",
+      "scanned_bp": 25480962,
+      "cross_family_overlap_bp": 53,
+      "matching_windows": 25466234
+    },
+    {
+      "sample": "HG02083",
+      "scanned_bp": 44532787,
+      "cross_family_overlap_bp": 191,
+      "matching_windows": 44382880
+    },
+    {
+      "sample": "HG02129",
+      "scanned_bp": 35541837,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 35336498
+    },
+    {
+      "sample": "HG02132",
+      "scanned_bp": 35458592,
+      "cross_family_overlap_bp": 222,
+      "matching_windows": 34914258
+    },
+    {
+      "sample": "HG02135",
+      "scanned_bp": 33937731,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 33933668
+    },
+    {
+      "sample": "HG02145",
+      "scanned_bp": 10491028,
+      "cross_family_overlap_bp": 154,
+      "matching_windows": 10486194
+    },
+    {
+      "sample": "HG02258",
+      "scanned_bp": 25029920,
+      "cross_family_overlap_bp": 146,
+      "matching_windows": 25024652
+    },
+    {
+      "sample": "HG02391",
+      "scanned_bp": 21579225,
+      "cross_family_overlap_bp": 141,
+      "matching_windows": 21573086
+    },
+    {
+      "sample": "HG02392",
+      "scanned_bp": 21872398,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 21862996
+    },
+    {
+      "sample": "HG02486",
+      "scanned_bp": 27727897,
+      "cross_family_overlap_bp": 146,
+      "matching_windows": 27723440
+    },
+    {
+      "sample": "HG02492",
+      "scanned_bp": 23666076,
+      "cross_family_overlap_bp": 100,
+      "matching_windows": 23654626
+    },
+    {
+      "sample": "HG02514",
+      "scanned_bp": 46972152,
+      "cross_family_overlap_bp": 180,
+      "matching_windows": 46960875
+    },
+    {
+      "sample": "HG02554",
+      "scanned_bp": 25807393,
+      "cross_family_overlap_bp": 146,
+      "matching_windows": 25803176
+    },
+    {
+      "sample": "HG02572",
+      "scanned_bp": 24328085,
+      "cross_family_overlap_bp": 112,
+      "matching_windows": 24321093
+    },
+    {
+      "sample": "HG02602",
+      "scanned_bp": 28146733,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 28142719
+    },
+    {
+      "sample": "HG02647",
+      "scanned_bp": 25919942,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 25918513
+    },
+    {
+      "sample": "HG02666",
+      "scanned_bp": 25903344,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 25902190
+    },
+    {
+      "sample": "HG02668",
+      "scanned_bp": 26272712,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 25870134
+    },
+    {
+      "sample": "HG02698",
+      "scanned_bp": 15043751,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 15033830
+    },
+    {
+      "sample": "HG02717",
+      "scanned_bp": 26216434,
+      "cross_family_overlap_bp": 146,
+      "matching_windows": 26209114
+    },
+    {
+      "sample": "HG02735",
+      "scanned_bp": 27079207,
+      "cross_family_overlap_bp": 100,
+      "matching_windows": 27065436
+    },
+    {
+      "sample": "HG02738",
+      "scanned_bp": 27561520,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 27558223
+    },
+    {
+      "sample": "HG02953",
+      "scanned_bp": 23107541,
+      "cross_family_overlap_bp": 146,
+      "matching_windows": 23102605
+    },
+    {
+      "sample": "HG02965",
+      "scanned_bp": 28497248,
+      "cross_family_overlap_bp": 146,
+      "matching_windows": 28491541
+    },
+    {
+      "sample": "HG02984",
+      "scanned_bp": 23767260,
+      "cross_family_overlap_bp": 167,
+      "matching_windows": 23703365
+    },
+    {
+      "sample": "HG03009",
+      "scanned_bp": 29496596,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 29490109
+    },
+    {
+      "sample": "HG03017",
+      "scanned_bp": 29501762,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 29493900
+    },
+    {
+      "sample": "HG03050",
+      "scanned_bp": 27578109,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 27568320
+    },
+    {
+      "sample": "HG03065",
+      "scanned_bp": 32741173,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 32722019
+    },
+    {
+      "sample": "HG03098",
+      "scanned_bp": 25262817,
+      "cross_family_overlap_bp": 112,
+      "matching_windows": 25252914
+    },
+    {
+      "sample": "HG03130",
+      "scanned_bp": 26200935,
+      "cross_family_overlap_bp": 146,
+      "matching_windows": 26196356
+    },
+    {
+      "sample": "HG03139",
+      "scanned_bp": 27865510,
+      "cross_family_overlap_bp": 146,
+      "matching_windows": 27853406
+    },
+    {
+      "sample": "HG03209",
+      "scanned_bp": 29254582,
+      "cross_family_overlap_bp": 146,
+      "matching_windows": 29248340
+    },
+    {
+      "sample": "HG03225",
+      "scanned_bp": 29494746,
+      "cross_family_overlap_bp": 242,
+      "matching_windows": 29430112
+    },
+    {
+      "sample": "HG03248",
+      "scanned_bp": 32233894,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 32223379
+    },
+    {
+      "sample": "HG03371",
+      "scanned_bp": 32121773,
+      "cross_family_overlap_bp": 155,
+      "matching_windows": 31490712
+    },
+    {
+      "sample": "HG03456",
+      "scanned_bp": 48303483,
+      "cross_family_overlap_bp": 304,
+      "matching_windows": 48293644
+    },
+    {
+      "sample": "HG03471",
+      "scanned_bp": 34056879,
+      "cross_family_overlap_bp": 147,
+      "matching_windows": 34047699
+    },
+    {
+      "sample": "HG03492",
+      "scanned_bp": 26590599,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 26387414
+    },
+    {
+      "sample": "HG03521",
+      "scanned_bp": 26321587,
+      "cross_family_overlap_bp": 146,
+      "matching_windows": 26270076
+    },
+    {
+      "sample": "HG03579",
+      "scanned_bp": 28408687,
+      "cross_family_overlap_bp": 68,
+      "matching_windows": 28393560
+    },
+    {
+      "sample": "HG03654",
+      "scanned_bp": 24155991,
+      "cross_family_overlap_bp": 104,
+      "matching_windows": 24125989
+    },
+    {
+      "sample": "HG03688",
+      "scanned_bp": 31184565,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 31108533
+    },
+    {
+      "sample": "HG03710",
+      "scanned_bp": 16281143,
+      "cross_family_overlap_bp": 68,
+      "matching_windows": 16270554
+    },
+    {
+      "sample": "HG03732",
+      "scanned_bp": 23844175,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 23827517
+    },
+    {
+      "sample": "HG03742",
+      "scanned_bp": 34432328,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 34288338
+    },
+    {
+      "sample": "HG03942",
+      "scanned_bp": 24469252,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 24263260
+    },
+    {
+      "sample": "HG04115",
+      "scanned_bp": 28106045,
+      "cross_family_overlap_bp": 222,
+      "matching_windows": 27992070
+    },
+    {
+      "sample": "HG04157",
+      "scanned_bp": 24853638,
+      "cross_family_overlap_bp": 202,
+      "matching_windows": 24622744
+    },
+    {
+      "sample": "HG04160",
+      "scanned_bp": 29520707,
+      "cross_family_overlap_bp": 100,
+      "matching_windows": 29512266
+    },
+    {
+      "sample": "HG04187",
+      "scanned_bp": 18066058,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 18061822
+    },
+    {
+      "sample": "HG04199",
+      "scanned_bp": 26131538,
+      "cross_family_overlap_bp": 100,
+      "matching_windows": 26124783
+    },
+    {
+      "sample": "HG04204",
+      "scanned_bp": 28104594,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 28101107
+    },
+    {
+      "sample": "HG04228",
+      "scanned_bp": 24193801,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 24190363
+    },
+    {
+      "sample": "NA12877",
+      "scanned_bp": 23647537,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 23642577
+    },
+    {
+      "sample": "NA12882",
+      "scanned_bp": 23617135,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 23610749
+    },
+    {
+      "sample": "NA12883",
+      "scanned_bp": 23727442,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 23620176
+    },
+    {
+      "sample": "NA12884",
+      "scanned_bp": 23642095,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 23637263
+    },
+    {
+      "sample": "NA12886",
+      "scanned_bp": 23646688,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 23641015
+    },
+    {
+      "sample": "NA18522",
+      "scanned_bp": 26791540,
+      "cross_family_overlap_bp": 146,
+      "matching_windows": 26786638
+    },
+    {
+      "sample": "NA18534",
+      "scanned_bp": 50211639,
+      "cross_family_overlap_bp": 198,
+      "matching_windows": 50075061
+    },
+    {
+      "sample": "NA18608",
+      "scanned_bp": 27392392,
+      "cross_family_overlap_bp": 165,
+      "matching_windows": 27381463
+    },
+    {
+      "sample": "NA18612",
+      "scanned_bp": 45290795,
+      "cross_family_overlap_bp": 198,
+      "matching_windows": 44955352
+    },
+    {
+      "sample": "NA18620",
+      "scanned_bp": 36096620,
+      "cross_family_overlap_bp": 166,
+      "matching_windows": 35651655
+    },
+    {
+      "sample": "NA18747",
+      "scanned_bp": 28952341,
+      "cross_family_overlap_bp": 99,
+      "matching_windows": 28940445
+    },
+    {
+      "sample": "NA18879",
+      "scanned_bp": 21512910,
+      "cross_family_overlap_bp": 146,
+      "matching_windows": 21509483
+    },
+    {
+      "sample": "NA18952",
+      "scanned_bp": 27887728,
+      "cross_family_overlap_bp": 130,
+      "matching_windows": 27866740
+    },
+    {
+      "sample": "NA18971",
+      "scanned_bp": 34834216,
+      "cross_family_overlap_bp": 190,
+      "matching_windows": 34829690
+    },
+    {
+      "sample": "NA18974",
+      "scanned_bp": 36635123,
+      "cross_family_overlap_bp": 188,
+      "matching_windows": 36621842
+    },
+    {
+      "sample": "NA18983",
+      "scanned_bp": 33376748,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 33358714
+    },
+    {
+      "sample": "NA18989",
+      "scanned_bp": 39293564,
+      "cross_family_overlap_bp": 217,
+      "matching_windows": 39099865
+    },
+    {
+      "sample": "NA19043",
+      "scanned_bp": 31465086,
+      "cross_family_overlap_bp": 68,
+      "matching_windows": 31401165
+    },
+    {
+      "sample": "NA19239",
+      "scanned_bp": 31591736,
+      "cross_family_overlap_bp": 148,
+      "matching_windows": 31563140
+    },
+    {
+      "sample": "NA19317",
+      "scanned_bp": 27794838,
+      "cross_family_overlap_bp": 146,
+      "matching_windows": 27693104
+    },
+    {
+      "sample": "NA19331",
+      "scanned_bp": 36929304,
+      "cross_family_overlap_bp": 61,
+      "matching_windows": 36906932
+    },
+    {
+      "sample": "NA19347",
+      "scanned_bp": 27820976,
+      "cross_family_overlap_bp": 146,
+      "matching_windows": 27718250
+    },
+    {
+      "sample": "NA19384",
+      "scanned_bp": 30202727,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 30038132
+    },
+    {
+      "sample": "NA19443",
+      "scanned_bp": 28204075,
+      "cross_family_overlap_bp": 146,
+      "matching_windows": 27924940
+    },
+    {
+      "sample": "NA19650",
+      "scanned_bp": 24055743,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 24052113
+    },
+    {
+      "sample": "NA19682",
+      "scanned_bp": 22199487,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 22191427
+    },
+    {
+      "sample": "NA19700",
+      "scanned_bp": 27100562,
+      "cross_family_overlap_bp": 146,
+      "matching_windows": 27087607
+    },
+    {
+      "sample": "NA19705",
+      "scanned_bp": 24338171,
+      "cross_family_overlap_bp": 190,
+      "matching_windows": 24333830
+    },
+    {
+      "sample": "NA20346",
+      "scanned_bp": 30259833,
+      "cross_family_overlap_bp": 144,
+      "matching_windows": 30141397
+    },
+    {
+      "sample": "NA20509",
+      "scanned_bp": 28691323,
+      "cross_family_overlap_bp": 100,
+      "matching_windows": 28647611
+    },
+    {
+      "sample": "NA20752",
+      "scanned_bp": 24188518,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 24184803
+    },
+    {
+      "sample": "NA20805",
+      "scanned_bp": 21904193,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 21900350
+    },
+    {
+      "sample": "NA20809",
+      "scanned_bp": 21750000,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 21745979
+    },
+    {
+      "sample": "NA20850",
+      "scanned_bp": 25200085,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 25196846
+    },
+    {
+      "sample": "NA20870",
+      "scanned_bp": 20314886,
+      "cross_family_overlap_bp": 57,
+      "matching_windows": 20298622
+    },
+    {
+      "sample": "NA20905",
+      "scanned_bp": 21253844,
+      "cross_family_overlap_bp": 99,
+      "matching_windows": 21236822
+    },
+    {
+      "sample": "NA21093",
+      "scanned_bp": 31277497,
+      "cross_family_overlap_bp": 111,
+      "matching_windows": 31254297
+    }
+  ],
+  "combination_counts": {
+    "0": 35218,
+    "1": 1597844,
+    "2": 2375567,
+    "3": 44937,
+    "4": 64080,
+    "5": 4296,
+    "6": 260,
+    "7": 188,
+    "8": 20400,
+    "9": 57764,
+    "10": 38,
+    "11": 4892,
+    "12": 194,
+    "13": 488,
+    "14": 8,
+    "15": 86,
+    "16": 72042,
+    "17": 3716,
+    "18": 286,
+    "19": 252,
+    "20": 17220,
+    "21": 4746,
+    "22": 156,
+    "23": 220,
+    "24": 1004,
+    "25": 944,
+    "26": 12,
+    "27": 196,
+    "28": 160,
+    "29": 770,
+    "30": 6,
+    "31": 316
+  },
+  "family_counts": {
+    "DYZ1_Yq": 1721655,
+    "DYZ2_Con": 2427420,
+    "DYZ18_Yq": 93194,
+    "Yqhet_2k7bp": 87278,
+    "Yqhet_3k1bp": 102046
+  }
+}

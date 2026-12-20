@@ -1,0 +1,8 @@
+{
+  "parent_sha256": "8ad1d8c0e2acee9f23724f958653f3a5baa9bddb55ec81a237ba8215092d518b",
+  "known_sha256": "beac1b39504a0ff60da7506c2b5a93943ac9212779ceaad9c56521c4d7ac91bf",
+  "frequency_sha256": "46e60f1bbbba22724cbc7a1c025dbafcd36cf4db1761ae50349c160f0ec4b097",
+  "specific_mask_sha256": "d4142301a4a299773525c331762288ad9ffce2d7f7169f208fe062f163e04228",
+  "specific_metadata_sha256": "a0a32ae54ffabc927adaac21d668bf493d915dbabdb4c86263781d42c9d68498",
+  "frequency_metadata_sha256": "2609d6a136f852c65e64085db6972bbd763db71144fa9b6c6d757b2521d36b98"
+}

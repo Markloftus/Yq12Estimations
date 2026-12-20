@@ -1,56 +1,117 @@
-# STEP 1:
--NOTE: You will need to calculate the average XDR (Y-chromosome X degenerate region) sample depth before running the SRKmer as it takes in this depth as a parameter (I am using 15 as an example below; GRCh38.win.bed is supplied in supplemental tables but I will supply it again in this directory).
+# SRKmer v1.0
 
-1) samtools bedcov -Q 20 GRCh38.win.bed CRAMFILE >> $SAMPLENAME.Cov.out
-2) Then I read in the cov.out in python:
-    - keyDF = pd.read_csv(directory+sample, sep='\t', header=None,on_bad_lines='skip')
-    Then I take the mean:
-    - float(np.mean(keyDF[3])/1000)
-    This number gets passed as the --sample-depth float/integer below
+SRKmer (Short-Read K-mer Estimator) estimates the length and repeat composition of human Yq12 heterochromatin from PCR-free Illumina whole-genome sequencing data. It uses frequency-based whole-read repeat classification, alignment-independent marker normalization (AMN-750), and weighted quantitative repeat markers. No read mapping, sample-specific assembly or external sequencing-depth estimate is required.
 
+**Use PCR-free whole-genome sequencing.** PCR amplification can substantially underestimate Yq12 length. Targeted sequencing and chromosome-restricted input are not supported for routine estimation.
 
-# STEP 2: Compile the Cython extension (ONLY IF USING V1.0. The newer versions do NOT need this step anymore.)
+## Installation
 
-1) python setup.py build_ext --inplace
+Extract the release and keep its directory structure intact. The 24-mer parent library, all five classifier cache files, AMN-750 panel, weighted marker models and ratio models are included. Nothing needs to be compiled or downloaded separately apart from the software dependencies.
 
-This produces a compiled module with a name similar to:
-    -mainKmer.cpython-311-x86_64-linux-gnu.so
-The exact filename will depend on the operating system and Python version.
+```bash
+conda env create -f environment.yml
+conda activate srkmer
+```
 
-# STEP 3: Run the SRKmer
+Check that all release files match the supplied checksums:
 
-How to run SRKmer: </br>
--(note: I suppled kmerENV.yml this is the conda environment I utilized during the runs on the compute cluster in case you just want to remake it - not necessary). <br><br>
+```bash
+sha256sum -c SHA256SUMS
+# On macOS:
+shasum -a 256 -c SHA256SUMS
+```
 
-python SRKmer-v1.0.py \
-    --input HG00477.cram \
-    --reference GRCh38.primary_assembly.genome.fa \
-    --yq12 yq12_CombinedUnion_1.0.txt \
-    --yq12s Yq12_Union_1.0.txt \
-    --cent centromere_CombinedUnion_1.0.txt \
-    --cents Centromere_Union_1.0.txt \
-    --classification-json my_95Percent_Identity_SubunitKmers.json \
-    --sample-depth 15 \
-    --out results/
+## How to run
 
-If you are using the updated SRKmer-v1_1.py (or eventually newer) the same commands need to be utilized/files be fed to the SRKmer. Though you no longer need to do step 2. You can also specify: <br><br>
---temp-dir /Your/Path/srkmer_tmp/ <br><br>
---workers 7 <br><br>
-This (--temp-dir) will tell the SRKmer where to write temporary files and --workers is how many different threads you want reading the file at a time. If you do not pass it --temp-dir it will build the temporary files in --out. You should set the number of workers to one less than the total CPUs you ask for. So if you are running a slurm job (#SBATCH --cpus-per-task=8) you should specify 7 workers. This gives seven scanning workers plus one CPU for reading and merging. For each additional worker you should provide it about 0.5Gb of memory. <br>
-## The program will write these files:
-results/HG00477_kmerSampleResults.tsv </br>
-results/HG00477_yq12Sub_reads.txt </br>
-results/HG00477_SampleLengths.json </br>
-results/HG00477_SRKmerCalculationDetails.json </br>
+From the SRKmer directory, with the environment activated:
 
+```bash
+# BAM
+bash run_SRKmer.sh sample.bam sample --threads 8
 
-You will want to utilize the _sampleLengths.json information (I use the 'Unpolished' also named 'Refined' in the manuscript text. The Polished tends to over estimate but that is useful as a max length if you want a min-max window.):
+# CRAM (provide the original reference when needed for decoding)
+bash run_SRKmer.sh sample.cram sample --reference reference.fa --threads 8
 
-{
-    "HG00477": {
-        "DYZ1_Counts": 5554.010268,
-        "DYZ2_Counts": 5725.581489,
-        "Polished": 39131890.0,
-        "Unpolished": 33678170.0
-    }
-}
+# Single FASTQ (plain or gzip)
+bash run_SRKmer.sh sample.fastq.gz sample --threads 8
+
+# Paired-end FASTQ (plain or gzip)
+python SRKmer.py --fastq sample_R1.fastq.gz sample_R2.fastq.gz --out sample --threads 8
+```
+
+The second argument to the wrapper is the output prefix, not a directory. Both JSON files are generated automatically. To write to another directory, use a prefix such as `results/sample`. Existing reports are not overwritten.
+
+BAM and CRAM must contain the entire original sequencing read population, including unmapped primary reads. No alignment index, coordinate sorting or MAPQ threshold is required. CRAM may require the matching reference FASTA and its `.fai` index; these are used only for decompression. FASTQ input does not require a reference. The paired FASTQ reader checks mate identifiers and counts each mate separately. Use standard four-line, Phred+33 FASTQ records.
+
+## Parameters
+
+| Option | Description | Default |
+| --- | --- | --- |
+| `--input` | Single FASTQ, BAM or CRAM | Required, unless using another input option |
+| `--fastq` | One FASTQ or paired R1 and R2 files | Alternative to `--input` |
+| `--alignment` / `--bam` / `--cram` | Whole-genome alignment file | Alternative to `--input` |
+| `--out` / `--out-prefix` | Output prefix; a trailing `.json` is accepted | Required |
+| `--threads` | Total CPU budget (BAM/CRAM require at least 2; FASTQ at least 1) | SLURM_CPUS_PER_TASK, otherwise 8 |
+| `--sample` | Sample identifier | Output prefix basename |
+| `--reference` | Original FASTA for CRAM decoding, when required | None (or SRKMER_REFERENCE) |
+| `--input-backend` | BAM/CRAM reader: `pysam` or `samtools` | `pysam` |
+| `--samtools` | SAMtools executable for alignment integrity check and alternative decoding | `samtools` on PATH (or SAMTOOLS) |
+| `--parent` | Path to the validated parent library | Bundled `yq12_CombinedUnion_1.0.txt` |
+| `--cache-dir` | Directory containing the five validated cache files | Bundled `cache/` |
+| `--estimator` | Research alternatives: `hybrid_optimized`, `hybrid_uncalibrated`, `classification_AMN`, `weighted` | `hybrid_optimized` |
+| `--benchmark-holdout` | Select the weighted/ratio model for benchmark replay | `full` |
+
+`--details` is accepted for compatibility; the full report is always generated. Use `python SRKmer.py --help` for the full command-line interface. `SRKmer.py` is the public entry point; `SRKmer-v1.0.py` is the internal classification engine. Users do not need to execute the engine separately.
+
+## Output
+
+| File | Contents |
+| --- | --- |
+| `sample_finalsize.json` | Compact sample-level recommended estimates and QC |
+| `sample_fullInfo.json` | Full engine output, marker counts, model diagnostics, classification counts and alternative estimators |
+
+The standard compact estimate is in `estimates.hybrid`. It contains:
+
+- Yq12 length in base pairs (`Yq12_length_bp`).
+- Repeat-family lengths (`family_length_bp`): DYZ1, DYZ2, DYZ18, Yqhet_2k7bp, Yqhet_3k1bp and Unclassified.
+- Approximate DYZ1 and DYZ2 copy numbers, copy-number ratio and length ratio.
+- Estimator status.
+
+The top-level `sequencing_depth_x` is AMN apparent mean Y-chromosome depth, not whole-genome depth. The QC object reports read/base statistics, dropout and depth information. Unclassified sequence is reported for QC but **excluded from the SRKmer total Yq12 length**. Copy numbers use representative unit lengths of approximately 3,478.92 bp (DYZ1) and 2,405.61 bp (DYZ2); the copy-number ratio is not the length ratio. Review QC flags and estimator status before use. `null` denotes an unavailable estimate, not zero.
+
+The full report includes raw primary and all-record class counts, all four AMN estimators, the 1,840 marker counts (750 AMN and 1,090 quantitative repeat markers), AMN and weighted-model diagnostics, and model/library identities. For multiple sequencing runs from the same individual, combine the equivalent underlying read populations or pool the raw counts and classified bases and recompute the estimators, rather than averaging final length estimates.
+
+## Method
+
+1. Candidate detection uses the parent 24-mer library (Q20).
+2. Candidate reads undergo whole-read frequency-based repeat classification (Q10 informative windows), followed by Y-specific filtering of classified candidates (Q20, at least five matching windows and two distinct canonical k-mers).
+3. Accepted bases are summed by repeat family.
+4. Independently, all eligible primary reads contribute to AMN and quantitative marker counts without additional base-quality filtering. Secondary and supplementary records are excluded from reported estimates. Duplicate-flagged, QC-failed and unmapped primary reads with sequence and quality are retained; soft-clipped sequence is retained.
+5. The hybrid uses the AMN-normalized weighted combined DYZ1 and DYZ2 length, split using a 75:25 geometric blend of classification-derived and optimized marker-derived length ratios. Minor repeat-family lengths are obtained by dividing classified bases by read-length-adjusted AMN depth. The total sums the five classified families.
+
+The weighted quantitative counts use raw AMN depth; classified bases use apparent AMN depth. No reference-based XDR normalization or satellite correction is used. Full and haplogroup-held-out models are included; the full model is the production default.
+
+## Performance and resource guidance
+
+At eight CPUs, the default direct pysam reader uses six classification workers, one extra decoder thread and the main decoder, with 8,192-record batches. The alternative SAMtools backend uses five workers, two extra decoder threads and the main decoder. Lossless membership screens accelerate parent and marker lookup without dropping possible matches. SAMtools performs an input quickcheck for either alignment backend.
+
+In a benchmark of 20 complete 1000 Genomes CRAMs on Mantis, the median runtime was approximately 21 minutes with eight allocated CPUs. A conservative initial allocation is 8 CPUs and 8 GiB RAM. Runtime and memory requirements depend on read count, compression, storage and hardware.
+
+## Troubleshooting
+
+- **CRAM decoding fails:** Provide the original reference FASTA and its `.fai` index.
+- **Output already exists:** Choose a new output prefix or move the existing reports before rerunning.
+- **Cache checksum mismatch:** Restore the original files distributed with SRKmer v1.0. Do not substitute earlier k-mer libraries or change the classifier lock.
+- **Unavailable estimates or QC flags:** Check the completeness of the sequencing dataset and AMN depth. Use PCR-free whole-genome sequencing data.
+
+## Contact
+
+For questions, bug reports or feature requests, open a [GitHub issue](https://github.com/Markloftus/Yq12Estimations/issues). Include the software version, command, input format and relevant error message, but do not upload private sequencing data.
+
+## Citation
+
+If you use SRKmer in your research, please cite the accompanying manuscript:
+
+*Assembly-independent measurement of human Yq12 heterochromatin reveals population-scale variation and Yq12-derived RNA in testis.*
+
+Please cite the repository and report SRKmer v1.0 and any nondefault parameters.
