@@ -113,7 +113,7 @@ See the [LRKmer README](LRKmer/README.md) for installation, parameters, methods 
 | `--cache-dir` | Both | Path to the validated classifier cache directory (bundled by default). |
 | `--input-backend` | SRKmer | Alignment reader: pysam (default) or SAMtools. |
 | `--details` | LRKmer | Include raw marker counts, classified bases and expanded diagnostics. |
-| `--no-satellite-correction` | LRKmer | Disable the two exploratory satellite corrections. |
+| `--no-satellite-correction` | LRKmer | Disable the two satellite corrections. |
 | `--fastq-backend` | LRKmer | Compressed FASTQ reader; auto uses threaded ISA-L if installed. |
 | `--temp-dir` | LRKmer | Location for temporary processing files. |
 | `--cutoffs` | LRKmer | Fraction of windows matching Yq12 diagnostic k-mers; defaults to 0.6. |
