@@ -58,8 +58,6 @@ BAM and CRAM must contain the entire original sequencing read population, includ
 | `--samtools` | SAMtools executable for alignment integrity check and alternative decoding | `samtools` on PATH (or SAMTOOLS) |
 | `--parent` | Path to the validated parent library | Bundled `yq12_CombinedUnion_1.0.txt` |
 | `--cache-dir` | Directory containing the five validated cache files | Bundled `cache/` |
-| `--estimator` | Research alternatives: `hybrid_optimized`, `hybrid_uncalibrated`, `classification_AMN`, `weighted` | `hybrid_optimized` |
-| `--benchmark-holdout` | Select the weighted/ratio model for benchmark replay | `full` |
 
 `--details` is accepted for compatibility; the full report is always generated. Use `python SRKmer.py --help` for the full command-line interface. `SRKmer.py` is the public entry point; `SRKmer-v1.0.py` is the internal classification engine. Users do not need to execute the engine separately.
 
@@ -89,7 +87,7 @@ The full report includes raw primary and all-record class counts, all four AMN e
 4. Independently, all eligible primary reads contribute to AMN and quantitative marker counts without additional base-quality filtering. Secondary and supplementary records are excluded from reported estimates. Duplicate-flagged, QC-failed and unmapped primary reads with sequence and quality are retained; soft-clipped sequence is retained.
 5. The hybrid uses the AMN-normalized weighted combined DYZ1 and DYZ2 length, split using a 75:25 geometric blend of classification-derived and optimized marker-derived length ratios. Minor repeat-family lengths are obtained by dividing classified bases by read-length-adjusted AMN depth. The total sums the five classified families.
 
-The weighted quantitative counts use raw AMN depth; classified bases use apparent AMN depth. No reference-based XDR normalization or satellite correction is used. Full and haplogroup-held-out models are included; the full model is the production default.
+The weighted quantitative counts use raw AMN depth; classified bases use apparent AMN depth. No reference-based XDR normalization or satellite correction is used like the old versions.
 
 ## Performance and resource guidance
 
