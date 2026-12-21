@@ -71,7 +71,6 @@ Use complete whole-genome HiFi reads. BAM/CRAM must retain all original primary 
 | `--no-satellite-correction` | Disable both exploratory corrections | Off (corrections enabled) |
 | `--temp-dir` | Parent directory for temporary SQLite database | System temporary directory |
 | `--fastq-backend` | `auto`, `isal_threaded`, `isal`, or `gzip` (compressed FASTQ) | `auto` |
-| `--no-fast-screen` | Use original exact scanner for comparison | Off |
 | `--batch-size` | Reads per worker task | 512 |
 | `--cutoffs` | Minimum fraction of matching Yq12 windows; accepts multiple thresholds | 0.6 |
 | `--cache-dir` | Directory containing the seven verified cache files | Bundled `cache/` |
@@ -79,9 +78,8 @@ Use complete whole-genome HiFi reads. BAM/CRAM must retain all original primary 
 | `--samtools` | SAMtools executable for BAM/CRAM | `samtools` on PATH |
 | `--csv` | Write full per-read CSV in addition to JSON | Off |
 | `--eligible-only-csv` | Write CSV for reads meeting the smallest requested cutoff | Off |
-| `--weighted-model` | Research-only model selection, e.g. `holdout_<group>` | `full` |
 
-Keep the default scientific settings for routine analysis. Advanced classification, specificity, unit-length, cache-path and sensitivity-analysis parameters are listed in `python LRKmer-v1.0.py --help`. For multiple cutoffs, 0.6 remains the primary cutoff if it is requested; other cutoffs are sensitivity analyses.
+Keep the default scientific settings for routine analysis. Advanced classification, specificity, unit-length, cache-path and sensitivity-analysis parameters are listed in `python LRKmer-v1.0.py --help`. If you select to utilize multiple cutoffs, 0.6 remains the primary cutoff if it is requested.
 
 ## Output
 
