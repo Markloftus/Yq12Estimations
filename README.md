@@ -118,7 +118,7 @@ See the [LRKmer README](LRKmer/README.md) for installation, parameters, methods 
 | `--temp-dir` | LRKmer | Location for temporary processing files. |
 | `--cutoffs` | LRKmer | Fraction of windows matching Yq12 diagnostic k-mers; defaults to 0.6. |
 
-Keep the default scientific settings for routine analyses. Complete command-line help:
+I would recommend you keep the default scientific settings for routine analyses. Complete command-line help:
 
 ```bash
 # From SRKmer/
