@@ -9,3 +9,4 @@ dependencies:
   - pandas
   - numba
   - samtools
+  - python-isal
