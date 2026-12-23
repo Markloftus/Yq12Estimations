@@ -17,12 +17,9 @@ Extract the complete release and keep its directory structure intact. It include
 ```bash
 conda env create -f environment.yml
 conda activate lrkmer
-
-# Recommended for the accelerated gzip-compressed FASTQ reader:
-python -m pip install isal
 ```
 
-ISA-L is optional (tested with isal 1.9.1); without it, LRKmer automatically uses the standard gzip reader. Check the release before use:
+The Conda environment includes python-isal for accelerated gzip decompression. LRKmer was benchmarked using isal 1.9.1. If ISA-L is unavailable, LRKmer automatically uses the standard gzip reader. Check the release before use:
 
 ```bash
 sha256sum -c SHA256SUMS
